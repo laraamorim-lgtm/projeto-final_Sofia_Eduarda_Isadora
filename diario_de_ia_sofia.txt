@@ -1,0 +1,3 @@
+Pergunta: Para que serve o \n no Python?
+
+Resposta: O \n serve para quebrar a linha, fazendo com que o texto seguinte apareça na linha de baixo. Ele pode ser usado dentro de um print() para organizar melhor as informações exibidas na tela. Por exemplo, print("Olá\nMundo") mostrará “Olá” na primeira linha e “Mundo” na segunda.
