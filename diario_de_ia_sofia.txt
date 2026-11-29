@@ -1,3 +1,27 @@
 Pergunta: Para que serve o \n no Python?
 
 Resposta: O \n serve para quebrar a linha, fazendo com que o texto seguinte apareça na linha de baixo. Ele pode ser usado dentro de um print() para organizar melhor as informações exibidas na tela. Por exemplo, print("Olá\nMundo") mostrará “Olá” na primeira linha e “Mundo” na segunda.
+
+
+Pergunta: O que seria no Python -= ? Se tratando de uma condição de um if.
+
+Resposta: No Python, o operador -= significa subtrair e atualizar o valor da variável. É uma forma abreviada de fazer uma subtração.
+Por exemplo:
+fome = 10
+if fome > 0:
+    fome -= 1
+Nesse caso:
+* O if verifica se fome é maior que 0.
+* Se a condição for verdadeira, executa fome -= 1.
+* Isso diminui 1 do valor de fome.
+Ou seja, é a mesma coisa que escrever:
+fome = fome - 1
+Se fome valia 10, depois da condição ela passa a valer 9.
+Outros operadores parecidos
+Operador	Significado	Exemplo
++=	Soma e atualiza	x += 1
+-=	Subtrai e atualiza	x -= 1
+*=	Multiplica e atualiza	x *= 2
+/=	Divide e atualiza	x /= 2
+Importante: o -= não é uma condição do if. Ele é uma operação que pode ser executada dentro do if, caso a condição seja verdadeira.
+No seu jogo de bichinho virtual, por exemplo, você poderia usar fome -= 1 para diminuir um ponto de fome quando o bichinho realiza alguma ação.
