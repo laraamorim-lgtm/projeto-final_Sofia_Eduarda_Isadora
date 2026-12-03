@@ -25,3 +25,30 @@ Operador	Significado	Exemplo
 /=	Divide e atualiza	x /= 2
 Importante: o -= não é uma condição do if. Ele é uma operação que pode ser executada dentro do if, caso a condição seja verdadeira.
 No seu jogo de bichinho virtual, por exemplo, você poderia usar fome -= 1 para diminuir um ponto de fome quando o bichinho realiza alguma ação.
+
+Pergunta: Como escrever textos no Python em várias linhas?
+
+Resposta: Para escrever textos em várias linhas no Python, você pode usar três aspas duplas (""") ou três aspas simples (''').
+
+1. Usando três aspas duplas
+
+mensagem = """
+Bem-vindo ao Bichinho Virtual!
+Cuide do seu animal.
+Alimente, brinque e mantenha ele feliz!
+"""
+print(mensagem)
+
+2. Usando três aspas simples
+
+mensagem = '''
+Olá, jogador!
+Seu bichinho está esperando por você.
+'''
+print(mensagem)
+
+3. Usando \n
+
+Outra maneira é utilizar \n para quebrar as linhas:
+
+print("Bem-vindo ao jogo!\nCuide do seu bichinho!\nDivirta-se!")
