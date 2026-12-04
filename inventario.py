@@ -41,4 +41,45 @@ def usar_item():
             if item[0]==id_item:
                 item_escolhido = item
                 break
-            
+
+        if linha_inventario is None:
+            print(" Esse item não está mais no catálogo")
+            return
+
+        categoria = item_escolhido[2]
+        efeito =item_escolhido[4]
+
+        if categoria == "comida":
+            status[0] -= efeito
+            print("você usou ", item_escolhido[1], "e alimentou seu bichinho")
+        elif categoria == "brinquedo":
+            status[2] += efeito
+            status[1] -= 5
+            print("Você brincou" , item_escolhido[1] , "!" )
+        elif categoria == "higiene":
+            status[3] += efeito
+            print("você usou" , item_escolhido[1] , " para cuidar da higiene")
+        elif categoria == "descanso":
+            status[1] += efeito
+            print("você usou " , item_escolhido[1] , "para descansar!")
+
+        linha_inventario[1] -= 1
+        if linha_inventario[1] ==0:
+            inventario.remove(linha_inventario)
+        limitar_status()
+
+        def menu_inventario():
+            while true:
+                print("\n ---inventario---")
+                print("1-ver itens")
+                print("2- usar item")
+                print("0- voltar")
+                escolha = input("Escolha: ")
+                if escolha == "1":
+                    mostrar_inventario()
+                elif escolha =="2":
+                    usar_item()
+                elif escolha == "0":
+                    break
+                else :
+                    print("Opção inválida")
