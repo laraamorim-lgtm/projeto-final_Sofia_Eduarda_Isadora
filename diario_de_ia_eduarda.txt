@@ -1,0 +1,3 @@
+Pergunta: para que serve o try no Python?
+
+Resposta: O try (junto com o except) é uma estrutura de tratamento de exceções em Python. Ele funciona como uma "rede de segurança" para executar trechos de código que podem falhar — como entradas de usuário, leitura de arquivos ou conexões com a internet — sem que o programa inteiro feche bruscamente.
