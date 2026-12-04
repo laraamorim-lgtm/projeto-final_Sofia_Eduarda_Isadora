@@ -32,41 +32,41 @@ def usar_item():
             linha_inventario = linha
             break
 
-        if linha_inventario is None:
-            print("Você não possui esse item.")
-            return
+    if linha_inventario is None:
+        print("Você não possui esse item.")
+        return
 
-        item_escolhido = None
-        for item in itens:
-            if item[0]==id_item:
-                item_escolhido = item
-                break
+    item_escolhido = None
+    for item in itens:
+        if item[0]==id_item:
+            item_escolhido = item
+            break
 
-        if linha_inventario is None:
-            print(" Esse item não está mais no catálogo")
-            return
+    if linha_inventario is None:
+        print(" Esse item não está mais no catálogo")
+        return
 
-        categoria = item_escolhido[2]
-        efeito =item_escolhido[4]
+    categoria = item_escolhido[2]
+    efeito =item_escolhido[4]
 
-        if categoria == "comida":
-            status[0] -= efeito
-            print("você usou ", item_escolhido[1], "e alimentou seu bichinho")
-        elif categoria == "brinquedo":
-            status[2] += efeito
-            status[1] -= 5
-            print("Você brincou" , item_escolhido[1] , "!" )
-        elif categoria == "higiene":
-            status[3] += efeito
-            print("você usou" , item_escolhido[1] , " para cuidar da higiene")
-        elif categoria == "descanso":
-            status[1] += efeito
-            print("você usou " , item_escolhido[1] , "para descansar!")
+    if categoria == "comida":
+        status[0] -= efeito
+        print("você usou ", item_escolhido[1], "e alimentou seu bichinho")
+    elif categoria == "brinquedo":
+        status[2] += efeito
+        status[1] -= 5
+        print("Você brincou" , item_escolhido[1] , "!" )
+    elif categoria == "higiene":
+        status[3] += efeito
+        print("você usou" , item_escolhido[1] , " para cuidar da higiene")
+    elif categoria == "descanso":
+        status[1] += efeito
+        print("você usou " , item_escolhido[1] , "para descansar!")
 
-        linha_inventario[1] -= 1
-        if linha_inventario[1] ==0:
-            inventario.remove(linha_inventario)
-        limitar_status()
+    linha_inventario[1] -= 1
+    if linha_inventario[1] ==0:
+        inventario.remove(linha_inventario)
+    limitar_status()
 
 def menu_inventario():
      while True:
