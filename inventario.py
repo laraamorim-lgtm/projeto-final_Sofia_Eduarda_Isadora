@@ -68,18 +68,18 @@ def usar_item():
             inventario.remove(linha_inventario)
         limitar_status()
 
-        def menu_inventario():
-            while True:
-                print("\n ---inventario---")
-                print("1-ver itens")
-                print("2- usar item")
-                print("0- voltar")
-                escolha = input("Escolha: ")
-                if escolha == "1":
-                    mostrar_inventario()
-                elif escolha =="2":
-                    usar_item()
-                elif escolha == "0":
-                    break
-                else :
-                    print("Opção inválida")
+def menu_inventario():
+     while True:
+        print("\n ---inventario---")
+        print("1-ver itens")
+        print("2- usar item")
+        print("0- voltar")
+        escolha = input("Escolha: ")
+        if escolha == "1":
+            mostrar_inventario()
+        elif escolha =="2":
+            usar_item()
+        elif escolha == "0":
+            break
+        else :
+            print("Opção inválida")
