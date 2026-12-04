@@ -7,7 +7,6 @@ import dados
 
 
 def passar_tempo():
-    # Ao terminar uma rodada, a fome sobe e a energia cai um pouco.
     dados.status[0] += 5
     dados.status[1] -= 5
     dados.status[3] -= 3
@@ -44,5 +43,5 @@ def jogar():
             print("Opção inválida. Tente novamente.")
 
 
-if __name__ == "_main_":
+if __name__ == "__main__":
     jogar()
