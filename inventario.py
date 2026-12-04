@@ -69,7 +69,7 @@ def usar_item():
         limitar_status()
 
         def menu_inventario():
-            while true:
+            while True:
                 print("\n ---inventario---")
                 print("1-ver itens")
                 print("2- usar item")
