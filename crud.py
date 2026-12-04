@@ -101,3 +101,4 @@ def menu_crud():
             break
         else:
             print("Opção inválida.")
+        
