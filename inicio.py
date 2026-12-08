@@ -3,7 +3,6 @@ import dados
 def mostrar_inicio():
     print("\n===============================")
     print("CUIDE DO PIPO")
-
     print("\n===============================")
 
     print("Seu bichinho se chama", dados.nome_bichinho)
