@@ -13,6 +13,7 @@ def mostrar_loja():
 
 def comprar_item():
     mostrar_loja()
+
     
     id_item = ler_inteiro("Digite o ID do item que deseja comprar (0 para cancelar):")
 
