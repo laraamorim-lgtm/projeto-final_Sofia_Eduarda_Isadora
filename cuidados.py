@@ -1,5 +1,6 @@
 from dados import status, limitar_status
 from salvar import salvar_progresso
+from moedas import ganhar_moedas
 
 def mostrar_status():
     print("\n---STATUS DO BICHINHO---")
@@ -15,6 +16,7 @@ def alimentar():
         status[0] = status[0] - 20
         print("Você alimentou o bichinho. A fome diminuiu!")
         limitar_status()
+        ganhar_moedas(10)
         salvar_progresso()
 
 def brincar():
@@ -25,6 +27,7 @@ def brincar():
         status[2] = status[2] + 15
         print("Vocês brincaram! A felicidade aumentou.")
         limitar_status()
+        ganhar_moedas(8)
         salvar_progresso()
 
 def dormir():
@@ -32,6 +35,7 @@ def dormir():
     status[0] = status[0] + 10
     print("Seu bichinho descansou. A energia aumentou, mas ele ficou com um pouco de fome.")
     limitar_status()
+    ganhar_moedas(15)
     salvar_progresso()
 
 def tomar_banho():
@@ -39,6 +43,7 @@ def tomar_banho():
     status[2] = status[2] + 5
     print("Banho tomado! Ele está limpinho.")
     limitar_status()
+    ganhar_moedas(5)
     salvar_progresso()
 
 def menu_cuidados():
