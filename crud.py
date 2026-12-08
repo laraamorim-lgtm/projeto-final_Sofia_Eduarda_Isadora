@@ -3,126 +3,138 @@ import inventario
 from salvar import salvar_itens, salvar_progresso
 from lib import ler_inteiro
 
+CATEGORIAS_VALIDAS = {"comida", "brinquedo", "higiene", "descanso"}
+
+
+def buscar_item_por_id(id_procurado):
+    return next((item for item in itens if item[0] == id_procurado), None)
+
+
+def buscar_linha_inventario(id_procurado):
+    return next((linha for linha in inventario if linha[0] == id_procurado), None)
+
 
 def consultar_itens():
     print("\n--- CATÁLOGO DE ITENS ---")
 
     for item in itens:
-        print("ID:", item[0], "| Nome:", item[1], "| Categoria:", item[2], "| Preço:", item[3], "| Efeito:", item[4])
+        print(
+            "ID:",
+            item[0],
+            "| Nome:",
+            item[1],
+            "| Categoria:",
+            item[2],
+            "| Preço:",
+            item[3],
+            "| Efeito:",
+            item[4],
+        )
     print("Total de itens cadastrados:", len(itens))
 
 
 def cadastrar_item():
-        
-        novo_id = ler_inteiro("ID numérico do novo item:")
+    novo_id = ler_inteiro("ID numérico do novo item:")
 
-        if novo_id is None:
-            return
-        
-        preco = ler_inteiro(input("Preço: "))
+    if novo_id is None:
+        return
 
-        if preco is None:
-            return
-        
-        efeito = ler_inteiro(input("Valor do efeito: "))
+    preco = ler_inteiro(input("Preço: "))
 
-        if efeito is None:
-            return
+    if preco is None:
+        return
 
-        for item in itens:
-            if item[0] == novo_id:
-                print("Já existe um item com esse ID.")
-                return
+    efeito = ler_inteiro(input("Valor do efeito: "))
 
-        nome = input("Nome do item: ")
-        categoria = input("Categoria (comida/brinquedo/higiene/descanso): ").lower()
+    if efeito is None:
+        return
 
-        categorias_validas = ["comida", "brinquedo", "higiene", "descanso"]
+    if any(item[0] == novo_id for item in itens):
+        print("Já existe um item com esse ID.")
+        return
 
-        if categoria not in categorias_validas:
-            print("Categoria inválida.")
-            return
-        
-        if preco < 0 or efeito < 0:
-            print("Preço e efeito não podem ser negativos.")
-            return
+    nome = input("Nome do item: ")
+    categoria = input("Categoria (comida/brinquedo/higiene/descanso): ").lower()
 
-        if nome.strip() == "":
-            print("O nome do item não pode ficar vazio.")
-            return
+    if categoria not in CATEGORIAS_VALIDAS:
+        print("Categoria inválida.")
+        return
 
-        itens.append([novo_id, nome, categoria, preco, efeito])
+    if preco < 0 or efeito < 0:
+        print("Preço e efeito não podem ser negativos.")
+        return
 
-        salvar_itens()
+    if nome.strip() == "":
+        print("O nome do item não pode ficar vazio.")
+        return
 
-        print("Item cadastrado!")
+    itens.append([novo_id, nome, categoria, preco, efeito])
+
+    salvar_itens()
+
+    print("Item cadastrado!")
 
 
 def alterar_item():
-
     id_item = ler_inteiro("ID do item que deseja alterar:")
 
     if id_item is None:
         return
-    
-    for item in itens:
-        if item[0] == id_item:
-            print("Item encontrado:", item[1])
 
-            novo_nome = input("Novo nome (Enter mantém): ")
-            novo_preco = input("Novo preço (Enter mantém): ")
+    item = buscar_item_por_id(id_item)
+    if item is None:
+        print("Item não encontrado.")
+        return
 
-            if novo_nome != "":
-                item[1] = novo_nome
+    print("Item encontrado:", item[1])
 
-            if novo_preco != "":
-                try:
-                    preco = int(novo_preco)
-                    if preco >= 0:
-                        item[3] = preco
-                    else:
-                        print("Preço negativo não foi aceito.")
+    novo_nome = input("Novo nome (Enter mantém): ")
+    novo_preco = input("Novo preço (Enter mantém): ")
 
-                except ValueError:
-                    print("Preço inválido; mantive o preço anterior.")
+    if novo_nome != "":
+        item[1] = novo_nome
 
-            salvar_itens()
+    if novo_preco != "":
+        try:
+            preco = int(novo_preco)
+            if preco >= 0:
+                item[3] = preco
+            else:
+                print("Preço negativo não foi aceito.")
 
-            print("Item alterado.")
-            return
-        
-    print("Item não encontrado.")
+        except ValueError:
+            print("Preço inválido; mantive o preço anterior.")
+
+    salvar_itens()
+
+    print("Item alterado.")
 
 
 def excluir_item():
-        
     id_item = ler_inteiro("ID do item que deseja excluir:")
 
     if id_item is None:
         return
-    
-    for item in itens:
-        if item[0] == id_item:
-            itens.remove(item)
 
-            encontrado = False
+    item = buscar_item_por_id(id_item)
+    if item is None:
+        print("Item não encontrado.")
+        return
 
-            for linha in inventario:
-                if linha[0] == id_item:
-                    inventario.remove(linha)
-                    encontrado = True
-                    break
+    itens.remove(item)
 
-            salvar_itens()
-            salvar_progresso()
+    linha = buscar_linha_inventario(id_item)
+    encontrado = linha is not None
+    if encontrado:
+        inventario.remove(linha)
 
-            if encontrado:
-                print("Item excluído do catálogo e do inventário.")
-            else:
-                print("Item excluído do catálogo.")
+    salvar_itens()
+    salvar_progresso()
 
-            return
-    print("Item não encontrado.")
+    if encontrado:
+        print("Item excluído do catálogo e do inventário.")
+    else:
+        print("Item excluído do catálogo.")
 
 
 def menu_crud():
