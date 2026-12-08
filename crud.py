@@ -14,7 +14,7 @@ def consultar_itens():
 
 def cadastrar_item():
         
-        novo_id = ler_inteiro(input("ID numérico do novo item: "))
+        novo_id = ler_inteiro("ID numérico do novo item:")
 
         if novo_id is None:
             return
@@ -60,7 +60,7 @@ def cadastrar_item():
 
 def alterar_item():
 
-    id_item = ler_inteiro(input("ID do item que deseja alterar: "))
+    id_item = ler_inteiro("ID do item que deseja alterar:")
 
     if id_item is None:
         return
@@ -96,7 +96,7 @@ def alterar_item():
 
 def excluir_item():
         
-    id_item = ler_inteiro(input("ID do item que deseja excluir: "))
+    id_item = ler_inteiro("ID do item que deseja excluir:")
 
     if id_item is None:
         return
