@@ -28,6 +28,9 @@ Operador	Significado	Exemplo
 Importante: o -= não é uma condição do if. Ele é uma operação que pode ser executada dentro do if, caso a condição seja verdadeira.
 No seu jogo de bichinho virtual, por exemplo, você poderia usar fome -= 1 para diminuir um ponto de fome quando o bichinho realiza alguma ação.
 
+Aprendi: Entendi sobre usar o operador -= para diminuir valores de variáveis. Apliquei no arquivo cuidados.py, nas alterações dos status da Pipo, como a diminuição da energia ao brincar.
+
+
 Pergunta: Como escrever textos no Python em várias linhas?
 
 Resposta: Para escrever textos em várias linhas no Python, você pode usar três aspas duplas (""") ou três aspas simples (''').
@@ -54,3 +57,5 @@ print(mensagem)
 Outra maneira é utilizar \n para quebrar as linhas:
 
 print("Bem-vindo ao jogo!\nCuide do seu bichinho!\nDivirta-se!")
+
+Aprendi: Aprendi que existem diferentes maneiras de escrever mensagens em várias linhas no Python. Usei para organizar os textos  e mensagens do meu bichinho, facilitando ver as informações ao jogar.
