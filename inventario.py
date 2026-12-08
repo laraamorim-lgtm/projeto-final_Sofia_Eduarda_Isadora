@@ -14,9 +14,10 @@ def mostrar_inventario():
         id_item = linha[0]
         quantidade = linha[1]
         encontrado = False
+
         for item in itens:
             if item[0] == id_item:
-                print("ID:" , id_item , "|" , item[1] , "|" , "Quantidade")
+                print("ID:" , id_item , "|" , item[1] , "|" , "Quantidade:", quantidade)
                 encontrado = True
                 break
             else:
@@ -31,10 +32,7 @@ def usar_item():
 
     id_item = ler_inteiro(input("Digite o ID do item para usar ( 0 para cancelar): "))
 
-    if id_item is None:
-        return
-
-    if id_item==0:
+    if id_item is None or id_item == 0:
         return
 
     linha_inventario = None
@@ -56,26 +54,29 @@ def usar_item():
             break
 
     if linha_inventario is None:
-        print(" Esse item não está mais no catálogo")
+        print("Esse item não está mais no catálogo")
 
         inventario.remove(linha_inventario)
         salvar_progresso()
-
         print("O item foi retirado do inventário.")
-
+        return
+    
     categoria = item_escolhido[2]
     efeito =item_escolhido[4]
 
     if categoria == "comida":
         status[0] -= efeito
         print("você usou ", item_escolhido[1], "e alimentou seu bichinho")
+
     elif categoria == "brinquedo":
         status[2] += efeito
         status[1] -= 5
         print("Você brincou" , item_escolhido[1] , "!" )
+
     elif categoria == "higiene":
         status[3] += efeito
         print("você usou" , item_escolhido[1] , " para cuidar da higiene")
+        
     elif categoria == "descanso":
         status[1] += efeito
         print("você usou " , item_escolhido[1] , "para descansar!")
