@@ -30,7 +30,7 @@ def usar_item():
     if len(inventario)==0:
         return
 
-    id_item = ler_inteiro(input("Digite o ID do item para usar ( 0 para cancelar): "))
+    id_item = ler_inteiro("Digite o ID do item para usar ( 0 para cancelar):")
 
     if id_item is None or id_item == 0:
         return
@@ -76,7 +76,7 @@ def usar_item():
     elif categoria == "higiene":
         status[3] += efeito
         print("você usou" , item_escolhido[1] , " para cuidar da higiene")
-        
+
     elif categoria == "descanso":
         status[1] += efeito
         print("você usou " , item_escolhido[1] , "para descansar!")
