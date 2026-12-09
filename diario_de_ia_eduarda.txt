@@ -29,3 +29,10 @@ Em jogos, quase toda mecânica envolve procurar algo antes de agir (procurar um 
 Etapa 1: O jogador tem o recurso? (Se is None, aborta).
 
 Etapa 2: Agora que tenho certeza absoluta de que o recurso existe, executo a animação/texto e altero os status.
+
+Pergunta: como poderia funcionar : status[0] -= efeito, em python em um joguinho?
+
+Resposta: A linha status[0] -= efeito é um atalho matemático que significa "pegue o valor atual da fome e diminua pelo valor do efeito da comida".
+É exatamente a mesma coisa que escrever: status[0] = status[0] - efeito.
+
+Pergunta: Para que serve isso em python :  print("\n--LOJA--")?
