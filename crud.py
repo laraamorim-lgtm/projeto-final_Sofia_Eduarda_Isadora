@@ -1,5 +1,5 @@
-from dados import itens
-import inventario
+from dados import itens, inventario
+import inventario as modulo_inventario
 from salvar import salvar_itens, salvar_progresso
 from lib import ler_inteiro
 
@@ -39,12 +39,12 @@ def cadastrar_item():
     if novo_id is None:
         return
 
-    preco = ler_inteiro(input("Preço: "))
+    preco = ler_inteiro("Preço: ")
 
     if preco is None:
         return
 
-    efeito = ler_inteiro(input("Valor do efeito: "))
+    efeito = ler_inteiro("Valor do efeito: ")
 
     if efeito is None:
         return
