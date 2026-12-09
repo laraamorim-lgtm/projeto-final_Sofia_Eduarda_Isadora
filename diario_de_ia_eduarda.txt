@@ -58,3 +58,9 @@ if (Se): Inicia uma verificação de condição.
 preco (Variável): É onde o jogo guarda o valor do item que o jogador está tentando comprar, vender ou consultar.
 is None (É Nulo/Vazio): Em Python, None representa a ausência de valor. Não é zero (0), é "nada" — por exemplo, um item que não está à venda ou cujo preço ainda não foi carregado.
 return (Retornar/Sair): Encerra a execução da função naquele exato milissegundo. Nenhuma linha de código escrita abaixo desse return será lida pelo jogo naquela tentativa. (Nota: o ponto final depois de return. no seu texto é apenas pontuação da sua pergunta; no código real não existe esse ponto).
+
+Pergunta: para que serve any no python?
+
+Resposta: Em Python, any() é uma função nativa que verifica se pelo menos um item dentro de uma coleção (como uma lista, tupla ou conjunto) é verdadeiro (True).
+Ela funciona como um operador lógico "OU" (or) gigante: basta encontrar um único elemento válido para devolver True. Se todos forem falsos ou a lista estiver vazia, ela devolve False.
+
