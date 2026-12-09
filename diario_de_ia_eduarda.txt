@@ -47,3 +47,14 @@ Pergunta: como serve o while true em python?
 
 Resposta: O while True: cria um loop infinito — ou seja, ele repete o mesmo bloco de código sem parar até encontrar um comando break (ou o programa ser fechado).
 Em jogos de terminal, ele é a base de todo menu e do ciclo principal do jogo, porque você não sabe quantas vezes o jogador vai querer ver o inventário, comprar itens ou brincar antes de sair.
+
+Pergunta : if preco is None: return.  me explique essa funçao , rodando em um jogo , em python.
+
+Resposta: Esse trecho de código (escrito em Python) funciona como uma trava de segurança (ou guard clause) dentro da função de um jogo.
+
+Ele significa literalmente: "Se o preço não existir (estiver vazio ou indefinido), pare tudo e saia desta função imediatamente."
+Quebrando o código parte por parte 
+if (Se): Inicia uma verificação de condição.
+preco (Variável): É onde o jogo guarda o valor do item que o jogador está tentando comprar, vender ou consultar.
+is None (É Nulo/Vazio): Em Python, None representa a ausência de valor. Não é zero (0), é "nada" — por exemplo, um item que não está à venda ou cujo preço ainda não foi carregado.
+return (Retornar/Sair): Encerra a execução da função naquele exato milissegundo. Nenhuma linha de código escrita abaixo desse return será lida pelo jogo naquela tentativa. (Nota: o ponto final depois de return. no seu texto é apenas pontuação da sua pergunta; no código real não existe esse ponto).
