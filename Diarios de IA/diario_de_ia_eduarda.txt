@@ -2,12 +2,14 @@ Pergunta: para que serve o try no Python?
 
 Resposta: O try (junto com o except) é uma estrutura de tratamento de exceções em Python. Ele funciona como uma "rede de segurança" para executar trechos de código que podem falhar — como entradas de usuário, leitura de arquivos ou conexões com a internet — sem que o programa inteiro feche bruscamente.
 
-O que eu aprendi: que o try é como uma tentativa (algo que voce pode tentar , mas pode ocorrer erro), já o except serve para identifigcar o erro e solucionar.
+O que eu aprendi: que o try é como uma tentativa (algo que voce pode tentar , mas pode ocorrer erro), já o except serve para identificar o erro e solucionar.
+
 
 Pergunta: porque usar  "linha _inventario = none" no python , em que ele me ajuda?
 
 Resposta: Você não poderia iniciar a variável com 0 ou "" (texto vazio), porque no futuro poderia confundir isso com um valor real. O None deixa claro para qualquer pessoa lendo o código que aquela variável representa a ausência intencional de valor até que o item seja encontrado.
 
+O que eu aprendi: 
 Pergunta: Se eu usar "Linha_inventario is none" me ajuda de que forma no python , em um jogo ?
 
 Resposta: Em um jogo, usar if linha_inventario is None: funciona como uma trava de segurança contra trapaças, erros de digitação e travamentos (crashes).
