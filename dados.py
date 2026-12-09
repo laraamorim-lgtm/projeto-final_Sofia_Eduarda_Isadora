@@ -1,7 +1,7 @@
 nome_bichinho = "Pipo"
 moedas = 100
 
-status = [40, 80, 75, 80]
+status = [100, 100, 100, 100]
 
 itens = [
     [1, "Ração simples", "comida", 10, 20],
