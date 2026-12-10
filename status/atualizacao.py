@@ -19,4 +19,10 @@ def atualizar_status():
     if minutos <= 0:
         return
 
+    # Valores perdidos por minuto
+    dados.status[0] += 1  # Fome aumenta
+    dados.status[1] -= 1  # Energia diminui
+    dados.status[2] -= 1  # Felicidade diminui
+    dados.status[3] -= 1  # Higiene diminui
+
     
