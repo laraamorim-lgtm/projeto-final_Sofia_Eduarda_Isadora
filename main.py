@@ -59,7 +59,15 @@ def jogar():
 
             case _:
                 print("Opção inválida. Tente novamente.")
-                
+
+set_emoji("dormir")
+set_emoji("comer")
+set_emoji("picole") 
+
+
+if __name__ == "_main_": 
+    carregar_dados()
+    jogar()             
 
 
 
