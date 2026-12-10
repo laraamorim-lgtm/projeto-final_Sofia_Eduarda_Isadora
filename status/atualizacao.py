@@ -25,4 +25,17 @@ def atualizar_status():
     dados.status[2] -= 1  # Felicidade diminui
     dados.status[3] -= 1  # Higiene diminui
 
+    # Repete a atualização para cada minuto passado
+    for i in range(1, minutos):
+        dados.status[0] += 1
+        dados.status[1] -= 1
+        dados.status[2] -= 1
+        dados.status[3] -= 1
+
+    # Impede os valores de ultrapassarem 0 e 100
+    dados.status[0] = min(100, max(0, dados.status[0]))
+    dados.status[1] = min(100, max(0, dados.status[1]))
+    dados.status[2] = min(100, max(0, dados.status[2]))
+    dados.status[3] = min(100, max(0, dados.status[3]))
+
     
