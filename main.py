@@ -1,4 +1,5 @@
 from collections import deque
+
 from inicio import mostrar_inicio
 from cuidados import menu_cuidados
 from loja import menu_loja
@@ -6,7 +7,36 @@ from inventario import menu_inventario
 from crud import menu_crud
 from salvar import carregar_dados
 from pipo import set_emoji
+from status.atualizacao import atualizar_status
+
 import dados
+
+def ciclo_tempo():
+    fases = ("Manhã", "Tarde", "Noite", "Madrugada")
+    passo = 0
+
+    while True:
+        yield fases[passo % len(fases)]
+        passo += 1
+
+relogio = ciclo_tempo()
+historico = deque(maxlen=4)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 def ciclo_tempo():
