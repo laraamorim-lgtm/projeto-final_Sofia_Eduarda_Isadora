@@ -44,6 +44,8 @@ def usar_item():
 
     if linha_inventario is None:
         print("Você não possui esse item.")
+        inventario.remove(linha_inventario)
+        salvar_progresso
         return
 
     item_escolhido = None
