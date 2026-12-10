@@ -4,6 +4,7 @@ from cuidados import menu_cuidados
 from loja import menu_loja
 from inventario import menu_inventario
 from crud import menu_crud
+from salvar import carregar_dados
 import dados
 
 
@@ -62,4 +63,5 @@ def jogar():
 
 
 if __name__ == "__main__":
+    carregar_dados()
     jogar()
