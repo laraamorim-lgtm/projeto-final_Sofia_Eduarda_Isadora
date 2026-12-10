@@ -59,5 +59,57 @@ def salvar_progresso():
         escritor = csv.writer(arquivo)
         escritor.writerows(linhas)
 
+def carregar_progresso():
+    if not os.path.exists(ARQUIVO_PROGRESSO):
+        dados.ultimo_tempo = time.time()
+        salvar_progresso()
+        return
+
+    with open(ARQUIVO_PROGRESSO, "r", newline="", encoding="utf-8") as arquivo:
+        leitor = csv.reader(arquivo)
+        linhas = list(leitor)
+
+    dados.inventario.clear()
+    dados.ultimo_tempo = None
+
+    for linha in linhas:
+        if len(linha) == 0:
+            continue
+
+        try:
+            if linha[0] == "moedas" and len(linha) == 2:
+                dados.moedas = int(linha[1])
+
+            elif linha[0] == "status" and len(linha) == 5:
+                dados.status[:] = [
+                    int(linha[1]),
+                    int(linha[2]),
+                    int(linha[3]),
+                    int(linha[4])
+                ]
+
+            elif linha[0] == "inventario" and len(linha) == 3:
+                dados.inventario.append([
+                    int(linha[1]),
+                    int(linha[2])
+                ])
+
+            elif linha[0] == "ultimo_tempo" and len(linha) == 2:
+                dados.ultimo_tempo = float(linha[1])
+
+        except ValueError:
+            continue
+
+    dados.limitar_status()
+
+    # Compatibilidade com arquivos de progresso antigos
+    if dados.ultimo_tempo is None:
+        dados.ultimo_tempo = time.time()
+        salvar_progresso()
+
+def carregar_dados():
+    carregar_itens()
+    carregar_progresso()
+
 
 
