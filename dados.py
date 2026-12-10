@@ -15,3 +15,5 @@ def limitar_status():
 
         elif status[i] > 100:
             status[i] = 100
+
+ultimo_tempo = None
