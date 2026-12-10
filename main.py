@@ -5,6 +5,7 @@ from loja import menu_loja
 from inventario import menu_inventario
 from crud import menu_crud
 from salvar import carregar_dados
+from pipo import set_emoji
 import dados
 
 
@@ -60,6 +61,13 @@ def jogar():
                 historico.append(f"[{next(relogio)}] Opção {escolha}.")
             case _:
                 print("Opção inválida. Tente novamente.")
+
+
+set_emoji("dormir")
+
+set_emoji("comer")
+
+set_emoji("picole")
 
 
 if __name__ == "__main__":
