@@ -38,4 +38,7 @@ def atualizar_status():
     dados.status[2] = min(100, max(0, dados.status[2]))
     dados.status[3] = min(100, max(0, dados.status[3]))
 
+    dados.ultimo_tempo = agora
+    salvar_progresso()
+
     
