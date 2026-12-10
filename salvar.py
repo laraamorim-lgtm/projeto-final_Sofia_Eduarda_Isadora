@@ -10,27 +10,31 @@ def carregar_itens():
     linhas = ler_csv("itens.csv")
 
     if linhas is None:
-        salvar_itens()
+        print("Arquivo itens.csv não encontrado.")
+        return
 
-    else:
-        novos_itens = []
+    novos_itens = []
 
-        for linha in linhas:
-            if len(linha) == 5:
-                try:
-                    item = [
-                        int(linha[0]),
-                        linha[1],
-                        linha[2],
-                        int(linha[3]),
-                        int(linha[4])
-                    ]
+    for linha in linhas:
 
-                    novos_itens.append(item)
-                except ValueError:
-                    continue
-        dados.itens.clear()
-        dados.itens.extend(novos_itens)
+        if len(linha) == 5:
+
+            try:
+                item = [
+                    int(linha[0]),
+                    linha[1],
+                    linha[2],
+                    int(linha[3]),
+                    int(linha[4])
+                ]
+
+                novos_itens.append(item)
+
+            except ValueError:
+                print("Uma linha inválida foi ignorada.")
+
+    dados.itens.clear()
+    dados.itens.extend(novos_itens)
 
 
 def salvar_progresso():
@@ -55,6 +59,7 @@ def carregar_progresso():
         dados.inventario.clear()
 
         for linha in linhas:
+
             if len(linha) == 0:
                 continue
 
