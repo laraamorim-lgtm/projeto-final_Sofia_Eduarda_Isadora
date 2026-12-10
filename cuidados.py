@@ -2,19 +2,23 @@ from dados import status, limitar_status
 from salvar import salvar_progresso
 from moedas import ganhar_moedas
 
+
 def mostrar_status():
-    print("\n---STATUS DO BICHINHO---")
-    print("Fome:", status[0], "/100")
+    print("\n--- STATUS DO BICHINHO ---")
+    print("Saciedade:", status[0], "/100")
     print("Energia:", status[1], "/100")
     print("Felicidade:", status[2], "/100")
     print("Higiene:", status[3], "/100")
 
 def alimentar():
-    if status[0] <= 0:
-        print("Seu bichinho não está com fome!")
+    if status[0] >= 100:
+        print("Seu bichinho está de barriga cheia!")
+
     else:
-        status[0] = status[0] - 20
-        print("Você alimentou o bichinho. A fome diminuiu!")
+        status[0] += 20
+
+        print("Você alimentou o bichinho. A saciedade aumentou!")
+
         limitar_status()
         ganhar_moedas(10)
         salvar_progresso()
@@ -22,26 +26,33 @@ def alimentar():
 def brincar():
     if status[1] < 10:
         print("Ele está cansado demais para brincar.")
+
     else:
-        status[1] = status[1] - 10
-        status[2] = status[2] + 15
+        status[1] -= 10
+        status[2] += 15
+
         print("Vocês brincaram! A felicidade aumentou.")
+
         limitar_status()
         ganhar_moedas(8)
         salvar_progresso()
 
 def dormir():
-    status[1] = status[1] + 30
-    status[0] = status[0] + 10
-    print("Seu bichinho descansou. A energia aumentou, mas ele ficou com um pouco de fome.")
+    status[1] += 30
+    status[0] -= 10
+
+    print("Seu bichinho descansou. A energia aumentou, mas a saciedade diminuiu.")
+
     limitar_status()
     ganhar_moedas(15)
     salvar_progresso()
 
 def tomar_banho():
-    status[3] = status[3] + 25
-    status[2] = status[2] + 5
+    status[3] += 25
+    status[2] += 5
+
     print("Banho tomado! Ele está limpinho.")
+
     limitar_status()
     ganhar_moedas(5)
     salvar_progresso()
@@ -55,7 +66,8 @@ def menu_cuidados():
         print("4 - Dormir")
         print("5 - Tomar banho")
         print("0 - Voltar")
-        escolha = input("Escolha:")
+
+        escolha = input("Escolha: ")
 
         if escolha == "1":
             mostrar_status()
@@ -71,4 +83,3 @@ def menu_cuidados():
             break
         else:
             print("Opção inválida.")
-
