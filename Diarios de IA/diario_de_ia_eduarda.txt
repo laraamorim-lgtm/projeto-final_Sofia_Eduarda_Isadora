@@ -13,9 +13,7 @@ O que eu aprendi:
 Pergunta: Se eu usar "Linha_inventario is none" me ajuda de que forma no python , em um jogo ?
 
 Resposta: Em um jogo, usar if linha_inventario is None: funciona como uma trava de segurança contra trapaças, erros de digitação e travamentos (crashes).
-
 (Lembrando apenas da grafia: em Python é tudo minúsculo no nome da variável e N maiúsculo no valor: linha_inventario is None)
-
 Na prática, dentro do seu jogo, isso te ajuda de 4 formas diretas:
 
 1. Impede o jogador de usar itens que não tem
@@ -38,6 +36,8 @@ Pergunta: como poderia funcionar : status[0] -= efeito, em python em um joguinho
 
 Resposta: A linha status[0] -= efeito é um atalho matemático que significa "pegue o valor atual da fome e diminua pelo valor do efeito da comida".
 É exatamente a mesma coisa que escrever: status[0] = status[0] - efeito.
+
+O que aprendi:Aprendi que o is None funciona como uma trava de segurança essencial no meu jogo.ele verifica se o item realmente existe na mochila antes de qualquer ação acontecer. Sem essa checagem, se o jogador digitar um ID inválido ou tentar usar algo que não tem, o jogo tenta ler um dado vazio, dá erro fatal (TypeError) e fecha na cara do usuário, além de correr o risco de deixar quantidades negativas no inventário.
 
 Pergunta: Para que serve isso em python :  print("\n--LOJA--")?
 
