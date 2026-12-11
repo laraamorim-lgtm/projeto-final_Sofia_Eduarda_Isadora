@@ -7,7 +7,6 @@ from crud import menu_crud
 from salvar import carregar_dados
 from status.atualizacao import atualizar_status
 
-import dados
 
 def ciclo_tempo():
     fases = ("Manhã", "Tarde", "Noite", "Madrugada")
