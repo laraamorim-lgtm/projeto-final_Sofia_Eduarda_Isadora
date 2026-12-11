@@ -64,7 +64,7 @@ def menu_cuidados():
         print("2 - Alimentar😋")
         print("3 - Brincar😝")
         print("4 - Dormir😴")
-        print("5 - Tomar banho😶‍🌫️")
+        print("5 - Tomar banho 😶‍🌫️")
         print("0 - Voltar🫣")
 
         escolha = input("Escolha: ")
