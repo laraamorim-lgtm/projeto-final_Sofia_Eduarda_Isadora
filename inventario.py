@@ -66,20 +66,20 @@ def usar_item():
     categoria = item_escolhido[2]
     efeito = item_escolhido[4]
 
-    if categoria == "comida":
+    if categoria == "comida 🧸":
         status[0] += efeito
         print("Você usou", item_escolhido[1], "e aumentou a saciedade do Pipo!")
 
-    elif categoria == "brinquedo":
+    elif categoria == "brinquedo ⚽️":
         status[2] += efeito
         status[1] -= 5
         print("Você brincou com", item_escolhido[1], "!")
 
-    elif categoria == "higiene":
+    elif categoria == "higiene 🧼":
         status[3] += efeito
         print("Você usou", item_escolhido[1], "para cuidar da higiene!")
 
-    elif categoria == "descanso":
+    elif categoria == "descanso 🛌":
         status[1] += efeito
         print("Você usou", item_escolhido[1], "para descansar!")
 
