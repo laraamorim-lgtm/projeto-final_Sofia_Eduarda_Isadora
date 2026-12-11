@@ -5,7 +5,11 @@ from inventario import menu_inventario
 from crud import menu_crud
 from salvar import carregar_dados
 from status.atualizacao import atualizar_status
+<<<<<<< HEAD
 
+=======
+import dados
+>>>>>>> 30417f2 (Tirando partes desnecessárias)
 
 ACOES = {
     "1": menu_cuidados,
@@ -16,6 +20,7 @@ ACOES = {
 
 def jogar():
     while True:
+
         atualizar_status()
 
         mostrar_inicio()
