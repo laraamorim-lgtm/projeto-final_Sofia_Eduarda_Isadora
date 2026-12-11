@@ -3,7 +3,7 @@ import inventario as modulo_inventario
 from salvar import salvar_itens, salvar_progresso
 from lib import ler_inteiro
 
-CATEGORIAS_VALIDAS = {"comida 🧸", "brinquedo ⚽️", "higiene 🧼", "descanso 🛌"}
+CATEGORIAS_VALIDAS = {"comida", "brinquedo", "higiene", "descanso"}
 
 
 def buscar_item_por_id(id_procurado):
