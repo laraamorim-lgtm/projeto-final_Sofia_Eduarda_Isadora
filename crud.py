@@ -3,7 +3,7 @@ import inventario as modulo_inventario
 from salvar import salvar_itens, salvar_progresso
 from lib import ler_inteiro
 
-CATEGORIAS_VALIDAS = {"comida", "brinquedo", "higiene", "descanso"}
+CATEGORIAS_VALIDAS = {"comida 🧸", "brinquedo ⚽️", "higiene 🧼", "descanso 🛌"}
 
 
 def buscar_item_por_id(id_procurado):
@@ -140,11 +140,11 @@ def excluir_item():
 def menu_crud():
     while True:
         print("\n--- GERENCIAR ITENS (CRUD) ---")
-        print("1 - Consultar itens")
-        print("2 - Cadastrar item")
-        print("3 - Alterar item")
-        print("4 - Excluir item")
-        print("0 - Voltar")
+        print("1 - Consultar itens 🔍")
+        print("2 - Cadastrar item 📩")
+        print("3 - Alterar item 📚")
+        print("4 - Excluir item 🚫")
+        print("0 - Voltar ⛔️")
 
         escolha = input("Escolha: ")
 
