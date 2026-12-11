@@ -41,6 +41,7 @@ def jogar():
             case _:
                 print("Opção inválida. Tente novamente.")
 
+
 if __name__ == "__main__":
     carregar_dados()
     jogar()
