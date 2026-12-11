@@ -67,10 +67,21 @@ preco (Variável): É onde o jogo guarda o valor do item que o jogador está ten
 is None (É Nulo/Vazio): Em Python, None representa a ausência de valor. Não é zero (0), é "nada" — por exemplo, um item que não está à venda ou cujo preço ainda não foi carregado.
 return (Retornar/Sair): Encerra a execução da função naquele exato milissegundo. Nenhuma linha de código escrita abaixo desse return será lida pelo jogo naquela tentativa. (Nota: o ponto final depois de return. no seu texto é apenas pontuação da sua pergunta; no código real não existe esse ponto).
 
-O que aprendi: 
+O que aprendi: "trava de saída rápida" (guard clause). Quando coloco if preco is None: return logo no início da função de compra, estou garantindo que, se o item não tiver um preço definido (for vazio, diferente de custar 0), a função é interrompida naquele exato instante. Nada abaixo dessa linha roda, evitando que o jogo tente fazer contas com valores inexistentes.
 
 Pergunta: para que serve any no python?
 
 Resposta: Em Python, any() é uma função nativa que verifica se pelo menos um item dentro de uma coleção (como uma lista, tupla ou conjunto) é verdadeiro (True).
 Ela funciona como um operador lógico "OU" (or) gigante: basta encontrar um único elemento válido para devolver True. Se todos forem falsos ou a lista estiver vazia, ela devolve False.
 
+O que aprendi: serve como um detector rápido para listas e coleções: basta que pelo menos um item dentro do grupo seja verdadeiro para ela me devolver True. No meu jogo, posso usar isso para checar em uma única linha se o jogador tem alguma poção na mochila, se existe algum inimigo vivo na sala ou se pelo menos uma condição de vitória foi atingida, sem precisar escrever vários if e or gigantes.
+
+Pergunta: para que serve o lower em python?
+
+Resposta: Em Python, o método .lower() serve para transformar todas as letras maiúsculas de um texto (string) em minúsculas.
+
+O que aprendi : ele é utilizado para evitar erros , transfromando todas as letras em minúsculas.
+
+Pergunta: para que serve o strip em python?
+
+Resposta: Em Python, o método .strip() serve para remover espaços em branco (e quebras de linha) do início e do fim de um texto (string).
