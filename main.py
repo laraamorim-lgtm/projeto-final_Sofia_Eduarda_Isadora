@@ -1,5 +1,4 @@
 from collections import deque
-
 from inicio import mostrar_inicio
 from cuidados import menu_cuidados
 from loja import menu_loja
