@@ -108,3 +108,5 @@ Resposta: Essa linha manda o Python gravar várias linhas de uma só vez dentro 
 Enquanto o writerow (no singular) escreve apenas uma linha por vez, o writerows (com o s no plural) percorre automaticamente uma lista inteira de listas e salva tudo de uma tacada só.
 
 O que aprendi: ele traz varias linhas configuradas de dentro do arq.
+
+
