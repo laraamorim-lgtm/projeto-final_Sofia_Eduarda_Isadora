@@ -1,4 +1,3 @@
-from collections import deque
 from inicio import mostrar_inicio
 from cuidados import menu_cuidados
 from loja import menu_loja
@@ -7,17 +6,6 @@ from crud import menu_crud
 from salvar import carregar_dados
 from status.atualizacao import atualizar_status
 
-
-def ciclo_tempo():
-    fases = ("Manhã", "Tarde", "Noite", "Madrugada")
-    passo = 0
-
-    while True:
-        yield fases[passo % len(fases)]
-        passo += 1
-
-relogio = ciclo_tempo()
-historico = deque(maxlen=4)
 
 ACOES = {
     "1": menu_cuidados,
@@ -49,13 +37,10 @@ def jogar():
 
             case _ if escolha in ACOES:
                 ACOES[escolha]()
-                historico.append(
-                    f"[{next(relogio)}] Opção {escolha}."
-                )
 
             case _:
                 print("Opção inválida. Tente novamente.")
 
-if __name__ == "__main__": 
+if __name__ == "__main__":
     carregar_dados()
-    jogar()             
+    jogar()
