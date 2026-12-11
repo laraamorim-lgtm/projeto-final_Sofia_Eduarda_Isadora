@@ -5,19 +5,19 @@ from moedas import ganhar_moedas
 
 def mostrar_status():
     print("\n--- STATUS DO BICHINHO ---")
-    print("Saciedade:", status[0], "/100")
-    print("Energia:", status[1], "/100")
-    print("Felicidade:", status[2], "/100")
-    print("Higiene:", status[3], "/100")
+    print("Saciedade🍖:", status[0], "/100")
+    print("Energia ⚡️:", status[1], "/100")
+    print("Felicidade😄:", status[2], "/100")
+    print("Higiene🛁:", status[3], "/100")
 
 def alimentar():
     if status[0] >= 100:
-        print("Seu bichinho está de barriga cheia!")
+        print("Seu bichinho está de barriga cheia🥴!")
 
     else:
         status[0] += 20
 
-        print("Você alimentou o bichinho. A saciedade aumentou!")
+        print("Você alimentou o bichinho. A saciedade aumentou😋!")
 
         limitar_status()
         ganhar_moedas(10)
@@ -25,13 +25,13 @@ def alimentar():
 
 def brincar():
     if status[1] < 10:
-        print("Ele está cansado demais para brincar.")
+        print("Ele está cansado demais para brincar🫩.")
 
     else:
         status[1] -= 10
         status[2] += 15
 
-        print("Vocês brincaram! A felicidade aumentou.")
+        print("Vocês brincaram! A felicidade aumentou😃.")
 
         limitar_status()
         ganhar_moedas(8)
@@ -41,7 +41,7 @@ def dormir():
     status[1] += 30
     status[0] -= 10
 
-    print("Seu bichinho descansou. A energia aumentou, mas a saciedade diminuiu.")
+    print("Seu bichinho descansou. A energia aumentou, mas a saciedade diminuiu😐.")
 
     limitar_status()
     ganhar_moedas(15)
@@ -51,7 +51,7 @@ def tomar_banho():
     status[3] += 25
     status[2] += 5
 
-    print("Banho tomado! Ele está limpinho.")
+    print("Banho tomado! Ele está limpinho 😶‍🌫️.")
 
     limitar_status()
     ganhar_moedas(5)
@@ -60,12 +60,12 @@ def tomar_banho():
 def menu_cuidados():
     while True:
         print("\n--- CUIDADOS ---")
-        print("1 - Ver status")
-        print("2 - Alimentar")
-        print("3 - Brincar")
-        print("4 - Dormir")
-        print("5 - Tomar banho")
-        print("0 - Voltar")
+        print("1 - Ver status🧐")
+        print("2 - Alimentar😋")
+        print("3 - Brincar😝")
+        print("4 - Dormir😴")
+        print("5 - Tomar banho😶‍🌫️")
+        print("0 - Voltar🫣")
 
         escolha = input("Escolha: ")
 
