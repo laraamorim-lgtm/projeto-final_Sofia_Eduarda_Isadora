@@ -18,10 +18,10 @@ def atualizar_status():
     if minutos <= 0:
         return
 
-    dados.status[0] -= minutos  # Saciedade diminui
-    dados.status[1] -= minutos  # Energia diminui
-    dados.status[2] -= minutos  # Felicidade diminui
-    dados.status[3] -= minutos  # Higiene diminui
+    dados.status[0] -= minutos  
+    dados.status[1] -= minutos  
+    dados.status[2] -= minutos  
+    dados.status[3] -= minutos  
 
     dados.limitar_status()
 
