@@ -85,3 +85,21 @@ O que aprendi : ele é utilizado para evitar erros , transfromando todas as letr
 Pergunta: para que serve o strip em python?
 
 Resposta: Em Python, o método .strip() serve para remover espaços em branco (e quebras de linha) do início e do fim de um texto (string).
+
+O que aprendi: ele serve para tirar os espaços em branco . ex: "   jnefjbjh    " ->  "jnefjbjh".
+
+Pergunta: with open(nome_arquivo, "r", newline="", encoding="utf-8") as arquivo: . para que serve essa funçao?
+
+Resposta: Essa linha serve para abrir um arquivo de texto (ou planilha CSV) com segurança para ler o que tem dentro dele — por exemplo, para carregar o progresso salvo de um jogo, ler um catálogo de itens ou importar uma lista de usuários.
+Ela funciona como um protocolo completo de segurança: abre o arquivo, prepara o texto para não dar erro de acentuação e garante que o arquivo seja fechado automaticamente no final.
+
+O que aprendi: Ele abre um arquivo gaurdado para atualizar.
+
+Pergunta: escritor = csv.writer(arquivo) . me explique ?
+
+Resposta: Essa linha cria uma ferramenta de escrita formatada para planilhas CSV dentro do arquivo que você acabou de abrir.
+Em vez de você ter que montar textos manualmente colocando vírgulas e quebras de linha entre cada dado, o csv.writer() faz todo esse trabalho sujo automaticamente para você.
+
+O que aprendi: ele configura sozinho as vigulas e espaçamento
+
+
