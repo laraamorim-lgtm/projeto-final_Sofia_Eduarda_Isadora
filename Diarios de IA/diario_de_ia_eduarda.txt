@@ -47,10 +47,14 @@ Cada parte desse comando tem uma função específica:
 - \n: É um caractere especial de quebra de linha (funciona como apertar a tecla "Enter"). Ele cria uma linha totalmente em branco antes do título para o texto não ficar grudado no que foi mostrado antes.
 - "--LOJA--": É o texto (string) propriamente dito. Os tracinhos (--) são apenas um recurso estético para destacar que o jogador entrou em uma nova seção ou menu do jogo.
 
+O que aprendi: O \n funciona como uma tecla "Enter" invisível que pula uma linha antes do texto, evitando que o menu da loja fique grudado nas mensagens anteriores, enquanto os tracinhos em --LOJA-- destacam o título da nova tela.
+
 Pergunta: como serve o while true em python?
 
 Resposta: O while True: cria um loop infinito — ou seja, ele repete o mesmo bloco de código sem parar até encontrar um comando break (ou o programa ser fechado).
 Em jogos de terminal, ele é a base de todo menu e do ciclo principal do jogo, porque você não sabe quantas vezes o jogador vai querer ver o inventário, comprar itens ou brincar antes de sair.
+
+O que aprendi: não dá para adivinhar quantas vezes o jogador vai abrir a mochila, visitar a loja ou alimentar o bichinho, esse laço mantém o jogo rodando em ciclo contínuo até que uma condição de parada (break) seja ativada pelo próprio jogador.
 
 Pergunta : if preco is None: return.  me explique essa funçao , rodando em um jogo , em python.
 
@@ -62,6 +66,8 @@ if (Se): Inicia uma verificação de condição.
 preco (Variável): É onde o jogo guarda o valor do item que o jogador está tentando comprar, vender ou consultar.
 is None (É Nulo/Vazio): Em Python, None representa a ausência de valor. Não é zero (0), é "nada" — por exemplo, um item que não está à venda ou cujo preço ainda não foi carregado.
 return (Retornar/Sair): Encerra a execução da função naquele exato milissegundo. Nenhuma linha de código escrita abaixo desse return será lida pelo jogo naquela tentativa. (Nota: o ponto final depois de return. no seu texto é apenas pontuação da sua pergunta; no código real não existe esse ponto).
+
+O que aprendi: 
 
 Pergunta: para que serve any no python?
 
